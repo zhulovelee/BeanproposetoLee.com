@@ -1,0 +1,258 @@
+:root {
+  font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f6f7fb;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 190, 77, 0.15), transparent 27rem),
+    radial-gradient(circle at 88% 85%, rgba(68, 123, 255, 0.1), transparent 30rem),
+    #f7f8fc;
+}
+
+.page-shell {
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  padding: 48px 20px 32px;
+}
+
+.checker-card {
+  width: min(100%, 700px);
+  padding: 48px;
+  border: 1px solid rgba(23, 32, 51, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 24px 70px rgba(33, 47, 78, 0.1);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 28px;
+  border-radius: 15px;
+  color: #101828;
+  background: #ffb84d;
+  box-shadow: 0 8px 18px rgba(255, 153, 0, 0.22);
+}
+
+.brand-mark span {
+  height: 27px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.brand-mark svg {
+  width: 30px;
+  margin-top: -3px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.intro {
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #b35f00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  max-width: 560px;
+  margin: 14px 0 0;
+  color: #667085;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.limit {
+  color: #8a94a6;
+  font-size: 12px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 145px;
+  padding: 18px 20px;
+  resize: vertical;
+  border: 1.5px solid #d8dce5;
+  border-radius: 14px;
+  outline: none;
+  color: #172033;
+  background: #fbfcfe;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+textarea::placeholder {
+  color: #a3aab8;
+}
+
+textarea:focus {
+  border-color: #f2a02b;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(242, 160, 43, 0.13);
+}
+
+.result-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 18px;
+}
+
+.count-block {
+  display: flex;
+  align-items: baseline;
+  flex: 0 0 auto;
+}
+
+.character-count {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.count-limit {
+  margin-left: 4px;
+  color: #98a0af;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.status svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.status-pass {
+  color: #16855b;
+}
+
+.status-error {
+  color: #d92d20;
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf0f4;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: #24a875;
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.result-panel.is-over-limit .character-count {
+  color: #d92d20;
+}
+
+.result-panel.is-over-limit + .progress-track .progress-bar {
+  background: #e5483d;
+}
+
+.footer-note {
+  margin: 22px 0 0;
+  color: #98a0af;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .page-shell {
+    place-content: start center;
+    padding: 24px 14px;
+  }
+
+  .checker-card {
+    padding: 30px 22px;
+    border-radius: 20px;
+  }
+
+  .brand-mark {
+    margin-bottom: 24px;
+  }
+
+  .intro {
+    margin-bottom: 28px;
+  }
+
+  .label-row,
+  .result-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .result-panel {
+    margin-top: 16px;
+  }
+
+  .status {
+    text-align: left;
+  }
+}

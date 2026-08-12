@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Check whether an Amazon product title is within 125 characters."
+    />
+    <title>Amazon Title Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="checker-card" aria-labelledby="page-title">
+        <div class="brand-mark" aria-hidden="true">
+          <span>a</span>
+          <svg viewBox="0 0 48 18" role="img">
+            <path d="M3 4c11 10 28 11 42 1" />
+            <path d="m39 2 7 3-5 5" />
+          </svg>
+        </div>
+
+        <div class="intro">
+          <p class="eyebrow">LISTING OPTIMIZER</p>
+          <h1 id="page-title">Amazon Title Checker</h1>
+          <p class="subtitle">
+            Write a clear, concise product title and keep it within Amazon's
+            recommended length.
+          </p>
+        </div>
+
+        <div class="input-group">
+          <div class="label-row">
+            <label for="amazon-title">Product title</label>
+            <span class="limit">Maximum 125 characters</span>
+          </div>
+          <textarea
+            id="amazon-title"
+            rows="5"
+            placeholder="e.g. Wireless Bluetooth Headphones with Noise Cancellation..."
+            aria-describedby="status-message"
+            autofocus
+          ></textarea>
+        </div>
+
+        <div class="result-panel" id="result-panel" aria-live="polite">
+          <div class="count-block">
+            <span class="character-count" id="character-count">0</span>
+            <span class="count-limit">/ 125</span>
+          </div>
+          <div class="status status-pass" id="status-message">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 4.2 4.2L19 6.5" />
+            </svg>
+            <span>Looks good — your title is within the limit.</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </section>
+
+      <p class="footer-note">A simple tool for stronger Amazon listings.</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
