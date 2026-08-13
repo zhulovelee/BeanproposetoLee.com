@@ -1,76 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Check whether an Amazon product title is within 125 characters."
-    />
-    <title>Amazon Title Checker</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
+    <meta name="description" content="输入一个年份，快速判断它是闰年还是平年。" />
+    <title>闰年判断器</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="page-shell">
       <section class="checker-card" aria-labelledby="page-title">
-        <div class="brand-mark" aria-hidden="true">
-          <span>a</span>
-          <svg viewBox="0 0 48 18" role="img">
-            <path d="M3 4c11 10 28 11 42 1" />
-            <path d="m39 2 7 3-5 5" />
-          </svg>
+        <div class="calendar-icon" aria-hidden="true">
+          <span class="calendar-ring ring-left"></span>
+          <span class="calendar-ring ring-right"></span>
+          <span class="calendar-head"></span>
+          <span class="calendar-number">29</span>
         </div>
 
-        <div class="intro">
-          <p class="eyebrow">LISTING OPTIMIZER</p>
-          <h1 id="page-title">Amazon Title Checker</h1>
-          <p class="subtitle">
-            Write a clear, concise product title and keep it within Amazon's
-            recommended length.
-          </p>
-        </div>
+        <p class="eyebrow">LEAP YEAR CHECKER</p>
+        <h1 id="page-title">闰年判断器</h1>
+        <p class="subtitle">输入一个年份，看看它是闰年还是平年。</p>
 
-        <div class="input-group">
-          <div class="label-row">
-            <label for="amazon-title">Product title</label>
-            <span class="limit">Maximum 125 characters</span>
+        <form id="year-form" novalidate>
+          <label for="year-input">年份</label>
+          <div class="input-row">
+            <input
+              id="year-input"
+              name="year"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              placeholder="例如：2024"
+              aria-describedby="result-message"
+              autocomplete="off"
+              autofocus
+            />
+            <button type="submit">开始判断</button>
           </div>
-          <textarea
-            id="amazon-title"
-            rows="5"
-            placeholder="e.g. Wireless Bluetooth Headphones with Noise Cancellation..."
-            aria-describedby="status-message"
-            autofocus
-          ></textarea>
-        </div>
+        </form>
 
-        <div class="result-panel" id="result-panel" aria-live="polite">
-          <div class="count-block">
-            <span class="character-count" id="character-count">0</span>
-            <span class="count-limit">/ 125</span>
-          </div>
-          <div class="status status-pass" id="status-message">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m5 12 4.2 4.2L19 6.5" />
-            </svg>
-            <span>Looks good — your title is within the limit.</span>
+        <div class="result-panel is-idle" id="result-panel" aria-live="polite">
+          <div class="result-icon" aria-hidden="true" id="result-icon">?</div>
+          <div>
+            <p class="result-title" id="result-title">等待输入</p>
+            <p class="result-message" id="result-message">请输入一个正整数年份</p>
           </div>
         </div>
 
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-bar" id="progress-bar"></div>
+        <div class="rule-card">
+          <div class="rule-icon" aria-hidden="true">i</div>
+          <div>
+            <h2>如何判断闰年？</h2>
+            <p>能被 4 整除但不能被 100 整除，或者能被 400 整除的年份，就是闰年。</p>
+          </div>
         </div>
       </section>
 
-      <p class="footer-note">A simple tool for stronger Amazon listings.</p>
+      <p class="footer-note">每一个年份，都有它独特的节奏。</p>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>

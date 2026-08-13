@@ -1,7 +1,6 @@
-# Amazon Title Checker
+# 闰年判断器
 
-A lightweight browser tool that counts the characters in an Amazon product title
-and clearly flags titles longer than 125 characters.
+一个轻量、响应式的网页工具：输入年份即可判断该年份是闰年还是平年。
 
 ## View locally
 
