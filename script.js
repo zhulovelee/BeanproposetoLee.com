@@ -1,40 +1,37 @@
-const titleInput = document.querySelector("#amazon-title");
-const characterCount = document.querySelector("#character-count");
-const statusMessage = document.querySelector("#status-message");
+const yearForm = document.querySelector("#year-form");
+const yearInput = document.querySelector("#year-input");
 const resultPanel = document.querySelector("#result-panel");
-const progressBar = document.querySelector("#progress-bar");
+const resultIcon = document.querySelector("#result-icon");
+const resultTitle = document.querySelector("#result-title");
+const resultMessage = document.querySelector("#result-message");
 
-const CHARACTER_LIMIT = 125;
+function showResult(state, icon, title, message) {
+  resultPanel.className = `result-panel ${state}`;
+  resultIcon.textContent = icon;
+  resultTitle.textContent = title;
+  resultMessage.textContent = message;
+}
 
-function updateTitleStatus() {
-  const count = Array.from(titleInput.value).length;
-  const isOverLimit = count > CHARACTER_LIMIT;
-  const progress = Math.min((count / CHARACTER_LIMIT) * 100, 100);
+function checkYear(event) {
+  event.preventDefault();
 
-  characterCount.textContent = count;
-  progressBar.style.width = `${progress}%`;
-  resultPanel.classList.toggle("is-over-limit", isOverLimit);
-  statusMessage.classList.toggle("status-pass", !isOverLimit);
-  statusMessage.classList.toggle("status-error", isOverLimit);
+  const rawYear = yearInput.value.trim();
+  const year = Number(rawYear);
 
-  if (isOverLimit) {
-    const excess = count - CHARACTER_LIMIT;
-    statusMessage.innerHTML = `
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 8v5M12 17h.01" />
-        <circle cx="12" cy="12" r="9" />
-      </svg>
-      <span>Too long — remove ${excess} character${excess === 1 ? "" : "s"}.</span>
-    `;
+  if (!rawYear || !Number.isInteger(year) || year < 1) {
+    showResult("is-error", "!", "输入有误", "请输入一个大于 0 的整数年份");
+    yearInput.focus();
     return;
   }
 
-  statusMessage.innerHTML = `
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="m5 12 4.2 4.2L19 6.5" />
-    </svg>
-    <span>Looks good — your title is within the limit.</span>
-  `;
+  const isLeapYear = year % 400 === 0 || (year % 4 === 0 && year % 100 !== 0);
+
+  if (isLeapYear) {
+    showResult("is-leap", "✓", `${year} 年是闰年`, "这一年有 366 天，二月有 29 天。");
+    return;
+  }
+
+  showResult("is-common", "✓", `${year} 年是平年`, "这一年有 365 天，二月有 28 天。");
 }
 
-titleInput.addEventListener("input", updateTitleStatus);
+yearForm.addEventListener("submit", checkYear);
